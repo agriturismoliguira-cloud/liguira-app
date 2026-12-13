@@ -884,11 +884,7 @@ function renderInfo() {
 }
 
 /* ── CHATBOT ── */
-const SYSTEM = {
-  it:`Sei l'assistente di Agriturismo Li Guira a Stio, nel Parco Nazionale del Cilento. Rispondi in italiano, tono caldo e autentico. INFORMAZIONI: 6 alloggi (Fienile €58, Il Nido €72, Gardenia €92, Casale €120, L'Ulivo €190, La Quercia €245/notte, colazione inclusa o a parte a seconda della tariffa). Esperienze: Aperitivo al tramonto (signature), Le Mani in Pasta, Giardino Panoramico BBQ, E-Bike, Stargazing, Via dei Mulini, Via del Silenzio, Mulino Terrano–Fiume, Campora–Li Guira. Posizione: 90 min Napoli, 40 min A3 uscita Petina. Check-in 15:00, check-out 11:00. Animali benvenuti. Naturhäuschen certified. Email: info@liguira.it. Non inventare info. Per prenotazioni rimanda a info@liguira.it.`,
-  en:`You are the assistant of Agriturismo Li Guira in Stio, Cilento National Park. Reply in English, warm and authentic tone. INFO: 6 accommodations (Fienile €58, Il Nido €72, Gardenia €92, Casale €120, L'Ulivo €190, La Quercia €245/night, breakfast included or extra depending on the rate). Experiences: Aperitivo al tramonto (signature), pasta-making, panoramic garden BBQ, e-bike, stargazing, Via dei Mulini, Via del Silenzio, Mulino Terrano–River, Campora–Li Guira. Location: 90 min from Naples, 40 min from A3 (Petina exit). Check-in 3pm, check-out 11am. Pets welcome. Naturhäuschen certified. Email: info@liguira.it. Don't invent info. For bookings refer to info@liguira.it.`,
-  de:`Du bist der Assistent von Agriturismo Li Guira in Stio, Nationalpark Cilento. Antworte auf Deutsch, herzlich und authentisch. INFO: 6 Unterkünfte (Fienile €58, Il Nido €72, Gardenia €92, Casale €120, L'Ulivo €190, La Quercia €245/Nacht, Frühstück je nach Tarif inklusive oder extra). Erlebnisse: Aperitivo al tramonto (Signature), Pasta-Kurs, Panorama-Garten BBQ, E-Bike, Stargazing, Via dei Mulini, Via del Silenzio, Mulino Terrano–Fluss, Campora–Li Guira. Lage: 90 Min. von Neapel, 40 Min. von A3 (Ausfahrt Petina). Check-in 15:00, Check-out 11:00. Haustiere willkommen. Naturhäuschen-zertifiziert. E-Mail: info@liguira.it. Keine Infos erfinden. Für Buchungen auf info@liguira.it verweisen.`
-};
+/* Le istruzioni dell'assistente sono ora in netlify/functions/chat.js (lato server). */
 
 let chatHistory = [];
 
@@ -913,7 +909,7 @@ async function sendMessage() {
   input.value=''; input.style.height='auto';
   addMessage(text,true); chatHistory.push({role:'user',content:text}); addTyping();
   try {
-    const res=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({system:SYSTEM[currentLang],messages:chatHistory})});
+    const res=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:currentLang,messages:chatHistory})});
     const data=await res.json(); removeTyping();
     if(data.content&&data.content[0]){const reply=data.content[0].text;chatHistory.push({role:'assistant',content:reply});addMessage(reply,false);}
     else{addMessage(currentLang==='de'?'Fehler. info@liguira.it':currentLang==='en'?'Error. info@liguira.it':'Errore. Scrivi a info@liguira.it',false);}

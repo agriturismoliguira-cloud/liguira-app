@@ -1,6 +1,19 @@
 [build]
   functions = "netlify/functions"
 
+# "Adotta un ulivo" ora vive su liguira.it (Cloudflare)
+[[redirects]]
+  from = "/adotta/*"
+  to = "https://liguira.it/adotta/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/adotta"
+  to = "https://liguira.it/adotta/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/"
   to = "/liguira-v2.html"

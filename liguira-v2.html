@@ -379,7 +379,7 @@
         <h3 data-key="cs_title"></h3>
         <p data-key="cs_desc"></p>
       </div>
-      <a class="coming-soon-card" id="adotta-link" href="/adotta/it/" style="display:block;text-decoration:none;border-color:var(--terra)">
+      <a class="coming-soon-card" id="adotta-link" href="https://liguira.it/adotta/it/" style="display:block;text-decoration:none;border-color:var(--terra)">
         <div class="cs-icon">🌿</div>
         <h3 data-key="ad_title"></h3>
         <p data-key="ad_desc"></p>
@@ -787,7 +787,7 @@ function setLang(lang) {
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent===lang.toUpperCase()));
   applyTranslations();
-  const al=document.getElementById('adotta-link'); if(al) al.href = lang==='it' ? '/adotta/it/' : '/adotta/';
+  const al=document.getElementById('adotta-link'); if(al) al.href = 'https://liguira.it/adotta/' + (lang==='it'||lang==='de' ? lang : 'en') + '/';
   renderEsperienze(); renderMappa(); renderInfo(); renderTrekking(); renderConsigli(); renderPerTe(); renderAgenda(); renderAlloggi(); renderEsterni(); renderStoria(); fetchMeteo();
   const msgs = document.getElementById('chat-messages');
   msgs.innerHTML = ''; chatHistory = []; initChat();
